@@ -5,4 +5,4 @@ select
     STATUS,
     amount,
     CREATED
-from raw.stripe.payments
+from {{ source('stripe', 'payments') }}
