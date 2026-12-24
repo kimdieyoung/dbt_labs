@@ -1,5 +1,6 @@
 sources:
   - name: jaffle_shop
+    description: a clone of postgres app
     database: raw
     schema: jaffle_shop
     config:
@@ -13,16 +14,22 @@ sources:
       loaded_at_field: _etl_loaded_at
     tables:
       - name: customers
+        description: Raw customers data
         columns:
           - name: id
+            description: a primary key for customers table
             data_tests:
              - unique
              - not_null
         config:
           freshness: null
       - name: orders
+        description: raw orders data
         columns:
           - name: id
+            description: a primary key for orders table
             data_tests:
               - unique
               - not_null
+        config:
+          freshness: null
